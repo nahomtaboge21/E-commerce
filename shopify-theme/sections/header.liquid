@@ -1,0 +1,53 @@
+{%- capture fallback_links -%}
+  <a href="{{ routes.root_url }}">ホーム</a><a href="{{ routes.all_products_collection_url }}">全商品</a><a href="/pages/faq">よくある質問</a><a href="/pages/contact">お問い合わせ</a>
+{%- endcapture -%}
+<header class="site-header">
+  <div class="page-width header-row">
+    <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="MobileMenu" data-menu-toggle><span class="sr-only">メニュー</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} ホーム">
+      {% if section.settings.logo != blank %}
+        {{ section.settings.logo | image_url: width: 300 | image_tag: class: 'brand-image', alt: shop.name, loading: 'eager' }}
+      {% else %}
+        <img class="brand-image" src="{{ 'luniva-logo.png' | asset_url }}" alt="{{ shop.name | escape }}" width="332" height="341">
+      {% endif %}
+    </a>
+    <nav class="main-nav" aria-label="メインメニュー">
+      {% if section.settings.menu != blank and section.settings.menu.links.size > 0 %}
+        {% for link in section.settings.menu.links %}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor %}
+      {% else %}
+        {{ fallback_links }}
+      {% endif %}
+    </nav>
+    <div class="header-actions">
+      <form class="header-search" action="{{ routes.search_url }}" method="get" role="search">
+        <label class="sr-only" for="HeaderSearch">商品を検索</label>
+        <input id="HeaderSearch" type="search" name="q" value="{{ search.terms | escape }}" placeholder="検索">
+        <input type="hidden" name="type" value="product">
+        <button class="icon-button" type="submit" aria-label="検索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      </form>
+      <a class="icon-button account-link" href="{{ routes.account_url }}" aria-label="アカウント"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.4-4 3.3-6 7.5-6s7.1 2 7.5 6"/></svg></a>
+      <a class="icon-button cart-link" href="{{ routes.cart_url }}" aria-label="カート（{{ cart.item_count }}点）">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>{% if cart.item_count > 0 %}<span class="cart-count" aria-hidden="true">{{ cart.item_count }}</span>{% endif %}
+      </a>
+    </div>
+  </div>
+  <div id="MobileMenu" class="mobile-menu" hidden>
+    <form class="mobile-search" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="sr-only" for="MobileSearch">商品を検索</label>
+      <input id="MobileSearch" class="form-control" type="search" name="q" value="{{ search.terms | escape }}" placeholder="商品を検索">
+      <input type="hidden" name="type" value="product">
+      <button class="button button-primary" type="submit">検索</button>
+    </form>
+    <nav aria-label="モバイルメニュー">
+      {% if section.settings.menu != blank and section.settings.menu.links.size > 0 %}{% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}{% else %}{{ fallback_links }}{% endif %}
+      <a href="/pages/track-order">ご注文の追跡</a>
+      <a href="{{ routes.account_url }}">アカウント</a>
+    </nav>
+  </div>
+</header>
+{% schema %}
+{ "name": "Header", "settings": [
+  { "type": "image_picker", "id": "logo", "label": "Logo" },
+  { "type": "link_list", "id": "menu", "label": "Navigation menu", "default": "main-menu" }
+] }
+{% endschema %}

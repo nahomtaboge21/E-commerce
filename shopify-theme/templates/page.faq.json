@@ -1,0 +1,7 @@
+{ "sections": { "main": { "type": "main-faq", "blocks": {
+  "faq1": { "type": "faq", "settings": { "question": "送料はかかりますか？", "answer": "<p>日本国内への配送は送料無料です。配送条件はチェックアウト時にもご確認いただけます。</p>" } },
+  "faq2": { "type": "faq", "settings": { "question": "商品はいつ届きますか？", "answer": "<p>発送予定と配送日数は商品ページおよびご注文確認メールをご確認ください。発送後に追跡情報をお送りします。</p>" } },
+  "faq3": { "type": "faq", "settings": { "question": "返品・返金はできますか？", "answer": "<p>返品・返金条件はストアの返品ポリシーに記載しています。ご注文番号を添えてサポートへお問い合わせください。</p>" } },
+  "faq4": { "type": "faq", "settings": { "question": "どの支払い方法が使えますか？", "answer": "<p>ご利用可能な決済方法はチェックアウト画面に表示されます。</p>" } },
+  "faq5": { "type": "faq", "settings": { "question": "お問い合わせ先を教えてください。", "answer": "<p>info@luniva.com までご連絡ください。</p>" } }
+}, "block_order": ["faq1", "faq2", "faq3", "faq4", "faq5"], "settings": { "heading": "よくある質問", "intro": "ご注文や商品について、よくいただくご質問をご案内します。" } } }, "order": ["main"] }

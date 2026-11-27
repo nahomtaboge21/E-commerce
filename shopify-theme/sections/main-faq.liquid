@@ -1,0 +1,19 @@
+<section class="page-width content-page section-spacing">
+  <header class="page-heading"><p class="eyebrow">Customer support</p><h1>{{ section.settings.heading | escape }}</h1><p>{{ section.settings.intro | escape }}</p></header>
+  <div class="faq-list">{% for block in section.blocks %}<details class="faq-item" {{ block.shopify_attributes }}><summary>{{ block.settings.question | escape }}</summary><div class="faq-answer rte">{{ block.settings.answer }}</div></details>{% endfor %}</div>
+</section>
+{% schema %}
+{ "name": "FAQ", "settings": [
+  { "type": "text", "id": "heading", "label": "Heading", "default": "よくある質問" },
+  { "type": "textarea", "id": "intro", "label": "Introduction", "default": "ご注文や商品について、よくいただくご質問をご案内します。" }
+], "blocks": [{ "type": "faq", "name": "Question and answer", "settings": [
+  { "type": "text", "id": "question", "label": "Question", "default": "送料はかかりますか？" },
+  { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>日本国内への配送は送料無料です。</p>" }
+]}], "presets": [{ "name": "FAQ", "blocks": [
+  { "type": "faq", "settings": { "question": "送料はかかりますか？", "answer": "<p>日本国内への配送は送料無料です。配送条件はチェックアウト時にもご確認いただけます。</p>" } },
+  { "type": "faq", "settings": { "question": "商品はいつ届きますか？", "answer": "<p>発送予定と配送日数は商品ページおよびご注文確認メールをご確認ください。発送後に追跡情報をお送りします。</p>" } },
+  { "type": "faq", "settings": { "question": "返品・返金はできますか？", "answer": "<p>返品・返金条件はストアの返品ポリシーに記載しています。ご注文番号を添えてサポートへお問い合わせください。</p>" } },
+  { "type": "faq", "settings": { "question": "どの支払い方法が使えますか？", "answer": "<p>ご利用可能な決済方法はチェックアウト画面に表示されます。</p>" } },
+  { "type": "faq", "settings": { "question": "お問い合わせ先を教えてください。", "answer": "<p>info@luniva.com までご連絡ください。</p>" } }
+]}] }
+{% endschema %}

@@ -1,0 +1,11 @@
+{
+  "general": {
+    "search": { "placeholder": "商品を検索", "submit": "検索", "title": "検索結果", "no_results": "検索結果が見つかりませんでした。" },
+    "pagination": { "previous": "前へ", "next": "次へ", "page": "ページ {{ number }}" },
+    "accessibility": { "menu": "メニュー", "close": "閉じる", "cart": "カート", "account": "アカウント" }
+  },
+  "products": {
+    "product": { "add_to_cart": "カートに追加", "sold_out": "売り切れ", "unavailable": "選択できません", "quantity": "数量", "description": "商品について", "tax_included": "税込" }
+  },
+  "cart": { "title": "ショッピングカート", "empty": "カートは空です", "continue_shopping": "買い物を続ける", "subtotal": "小計", "checkout": "ご購入手続きへ進む", "update": "カートを更新" }
+}

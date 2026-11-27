@@ -1,0 +1,34 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'ja' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>ギフトカード – {{ shop.name }}</title>
+    {{ content_for_header }}
+    <style>:root { --green: {{ settings.primary_color }}; --luniva-bg: {{ settings.page_background }}; }</style>
+    {{ 'luniva.css' | asset_url | stylesheet_tag }}
+  </head>
+  <body>
+    <main class="page-width content-page section-spacing">
+      <div class="customer-card gift-card">
+        <p class="eyebrow">{{ shop.name | escape }}</p>
+        <h1>ギフトカード</h1>
+        <p class="price">{{ gift_card.initial_value | money }}</p>
+        {% if gift_card.enabled == false or gift_card.expired %}
+          <p class="form-error">このギフトカードは現在ご利用いただけません。</p>
+        {% else %}
+          <p>残高：<strong>{{ gift_card.balance | money }}</strong></p>
+          {% if gift_card.expires_on %}<p>有効期限：{{ gift_card.expires_on | date: '%Y年%m月%d日' }}</p>{% endif %}
+        {% endif %}
+        <p>コード：<strong class="gift-card-code">{{ gift_card.code | format_code }}</strong></p>
+        {% if gift_card.pass_url %}<p><a href="{{ gift_card.pass_url }}">Apple Walletに追加</a></p>{% endif %}
+        <div class="gift-card-actions">
+          <a class="button button-primary" href="{{ shop.url }}">ストアで使う</a>
+          <button class="button button-outline" type="button" onclick="window.print()">印刷する</button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

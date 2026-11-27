@@ -1,0 +1,43 @@
+<section class="page-width customer-page section-spacing">
+  <header class="page-heading"><p class="eyebrow">Luniva account</p><h1>住所を管理する</h1></header>
+  <div class="account-columns">
+    <section class="account-panel">
+      <h2>登録済みの住所</h2>
+      {% paginate customer.addresses by 10 %}
+        {% for address in customer.addresses %}
+          <article class="address-card">
+            {% if address == customer.default_address %}<strong class="address-default">デフォルト</strong>{% endif %}
+            <div>{{ address | format_address }}</div>
+            {% if address.phone != blank %}<p>{{ address.phone | escape }}</p>{% endif %}
+            <div class="address-actions">
+              <details class="address-edit">
+                <summary class="text-link">編集</summary>
+                {% form 'customer_address', address, class: 'customer-form' %}
+                  {{ form.errors | default_errors }}
+                  {% render 'address-form', address_form: form, suffix: address.id %}
+                  <button class="button button-primary" type="submit">住所を更新</button>
+                {% endform %}
+              </details>
+              <form method="post" action="{{ address.url }}" class="address-delete" data-confirm="この住所を削除しますか？">
+                <input type="hidden" name="_method" value="delete">
+                <button class="link-button" type="submit">削除</button>
+              </form>
+            </div>
+          </article>
+        {% else %}
+          <p>まだ住所が登録されていません。</p>
+        {% endfor %}
+        {% if paginate.pages > 1 %}<nav class="pagination" aria-label="ページ移動">{% if paginate.previous %}<a href="{{ paginate.previous.url }}">← 前へ</a>{% endif %}<span>{{ paginate.current_page }} / {{ paginate.pages }}</span>{% if paginate.next %}<a href="{{ paginate.next.url }}">次へ →</a>{% endif %}</nav>{% endif %}
+      {% endpaginate %}
+    </section>
+    <section class="account-panel">
+      <h2>新しい住所を追加</h2>
+      {% form 'customer_address', customer.new_address, class: 'customer-form' %}
+        {{ form.errors | default_errors }}
+        {% render 'address-form', address_form: form, suffix: 'New' %}
+        <button class="button button-primary" type="submit">住所を保存</button>
+      {% endform %}
+    </section>
+  </div>
+  <a class="text-link" href="{{ routes.account_url }}">← アカウントへ戻る</a>
+</section>

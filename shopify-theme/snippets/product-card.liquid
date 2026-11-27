@@ -1,0 +1,44 @@
+{%- comment -%}
+  Renders a product tile.
+  Accepts: card_product (product)
+{%- endcomment -%}
+{%- liquid
+  assign card_variant = card_product.selected_or_first_available_variant
+  assign card_image = card_product.featured_media
+  assign card_on_sale = false
+  if card_product.compare_at_price > card_product.price
+    assign card_on_sale = true
+    assign card_discount = card_product.compare_at_price | minus: card_product.price | times: 100.0 | divided_by: card_product.compare_at_price | round
+  endif
+-%}
+<article class="product-card">
+  <a class="product-card-image" href="{{ card_product.url }}" tabindex="-1" aria-hidden="true">
+    {% if card_image %}
+      {% assign card_alt = card_image.alt | default: card_product.title %}
+      {{ card_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: card_alt, widths: '300,450,600,900', sizes: '(min-width: 1000px) 25vw, (min-width: 780px) 33vw, 50vw' }}
+    {% else %}
+      <span class="product-image-placeholder">Luniva</span>
+    {% endif %}
+    {% if card_on_sale %}<span class="discount-badge">-{{ card_discount }}%</span>{% endif %}
+    {% unless card_product.available %}<span class="stock-badge">売り切れ</span>{% endunless %}
+  </a>
+  <div class="product-card-content">
+    {% if card_product.type != blank %}<p class="product-category">{{ card_product.type | escape }}</p>{% endif %}
+    <h3><a href="{{ card_product.url }}">{{ card_product.title | escape }}</a></h3>
+    <div class="product-price-row">
+      <span class="price">{% if card_product.price_varies %}{{ card_product.price_min | money }}〜{% else %}{{ card_product.price | money }}{% endif %}</span>
+      {% if card_on_sale %}<s class="compare-price"><span class="sr-only">通常価格</span>{{ card_product.compare_at_price | money }}</s>{% endif %}
+    </div>
+    {% if card_product.available == false %}
+      <button class="button button-primary button-full" type="button" disabled>売り切れ</button>
+    {% elsif card_product.has_only_default_variant %}
+      {% form 'product', card_product, class: 'quick-add-form' %}
+        <input type="hidden" name="id" value="{{ card_variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button class="button button-primary button-full" type="submit">カートに追加</button>
+      {% endform %}
+    {% else %}
+      <a class="button button-primary button-full" href="{{ card_product.url }}">オプションを選択</a>
+    {% endif %}
+  </div>
+</article>

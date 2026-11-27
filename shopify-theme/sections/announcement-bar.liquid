@@ -1,0 +1,9 @@
+{% if section.settings.enabled %}
+  <div class="announcement-bar"><div class="page-width announcement-inner"><span aria-hidden="true">✦</span> {{ section.settings.text | escape }} <span aria-hidden="true">✦</span></div></div>
+{% endif %}
+{% schema %}
+{ "name": "Announcement bar", "settings": [
+  { "type": "checkbox", "id": "enabled", "label": "Show announcement", "default": true },
+  { "type": "text", "id": "text", "label": "Message", "default": "日本全国送料無料 · 60日間返金保証" }
+] }
+{% endschema %}

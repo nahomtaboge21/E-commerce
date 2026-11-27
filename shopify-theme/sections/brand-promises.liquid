@@ -1,0 +1,29 @@
+<section class="promises-section section-spacing">
+  <div class="page-width">
+    <div class="center-heading"><p class="eyebrow">Lunivaが選ばれる理由</p><h2>{{ section.settings.heading | escape }}</h2><p>{{ section.settings.intro | escape }}</p></div>
+    <div class="promise-grid">
+      {% for block in section.blocks %}
+        <article class="promise-card" {{ block.shopify_attributes }}>
+          <span class="promise-card-icon" aria-hidden="true">{% case block.settings.icon %}{% when 'quality' %}✦{% when 'results' %}↗{% else %}✓{% endcase %}</span>
+          <h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Why Luniva", "settings": [
+  { "type": "text", "id": "heading", "label": "Heading", "default": "品質と実感を、シンプルに。" },
+  { "type": "text", "id": "intro", "label": "Intro", "default": "Lunivaでは、信頼できて使いやすいアイテムだけを厳選。毎日のルーティンと健やかさを、少しずつ良くしていきます。" }
+], "blocks": [
+  { "type": "promise", "name": "Promise", "settings": [
+    { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "quality", "label": "Quality" }, { "value": "results", "label": "Results" }, { "value": "guarantee", "label": "Guarantee" }], "default": "quality" },
+    { "type": "text", "id": "title", "label": "Title", "default": "確かな品質" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "丁寧に選び抜いた、長く使えて、約束どおりの働きをするアイテムだけを。" }
+  ] }
+], "presets": [{ "name": "Why Luniva", "blocks": [
+  { "type": "promise", "settings": { "icon": "quality", "title": "確かな品質", "text": "丁寧に選び抜いた、長く使えて、約束どおりの働きをするアイテムだけを。" } },
+  { "type": "promise", "settings": { "icon": "results", "title": "実感できる変化", "text": "多くのお客様が、肌や髪、毎日の暮らしの違いを実感しています。" } },
+  { "type": "promise", "settings": { "icon": "guarantee", "title": "リスクなしでお試し", "text": "60日間の返金保証。ご満足いただけなければ、全額返金いたします。" } }
+]}] }
+{% endschema %}

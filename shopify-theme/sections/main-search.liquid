@@ -1,0 +1,12 @@
+<section class="page-width content-page section-spacing">
+  <header class="page-heading"><p class="eyebrow">Luniva search</p><h1>検索結果</h1></header>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search-page-form"><label class="sr-only" for="SearchPageInput">商品を検索</label><input id="SearchPageInput" class="form-control" type="search" name="q" value="{{ search.terms | escape }}" placeholder="商品を検索"><input type="hidden" name="type" value="product"><button class="button button-primary" type="submit">検索</button></form>
+  {% if search.performed %}
+    {% paginate search.results by 12 %}
+      {% assign product_results = search.results | where: 'object_type', 'product' %}
+      {% if product_results.size > 0 %}<div class="product-grid search-results-grid">{% for product in product_results %}{% render 'product-card', card_product: product %}{% endfor %}</div>{% else %}<div class="empty-state"><h2>「{{ search.terms | escape }}」の検索結果はありません</h2><p>別のキーワードをお試しください。</p></div>{% endif %}
+      {% if paginate.pages > 1 %}<nav class="pagination">{% if paginate.previous %}<a href="{{ paginate.previous.url }}">← 前へ</a>{% endif %}<span>{{ paginate.current_page }} / {{ paginate.pages }}</span>{% if paginate.next %}<a href="{{ paginate.next.url }}">次へ →</a>{% endif %}</nav>{% endif %}
+    {% endpaginate %}
+  {% endif %}
+</section>
+{% schema %}{ "name": "Search results" }{% endschema %}

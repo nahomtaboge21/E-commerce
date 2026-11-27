@@ -1,0 +1,18 @@
+{%- comment -%}
+  Loaded asynchronously by luniva.js from the Shopify recommendations endpoint,
+  which renders this same section with `recommendations` populated.
+{%- endcomment -%}
+<section class="page-width section-spacing product-recommendations" data-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}&intent=related">
+  {% if recommendations.performed and recommendations.products_count > 0 %}
+    <div class="section-heading"><div><p class="eyebrow">You may also like</p><h2>{{ section.settings.heading | escape }}</h2></div></div>
+    <div class="product-grid">
+      {% for recommendation in recommendations.products %}{% render 'product-card', card_product: recommendation %}{% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% schema %}
+{ "name": "Product recommendations", "settings": [
+  { "type": "text", "id": "heading", "label": "Heading", "default": "こちらもおすすめ" },
+  { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 }
+], "presets": [{ "name": "Product recommendations" }] }
+{% endschema %}

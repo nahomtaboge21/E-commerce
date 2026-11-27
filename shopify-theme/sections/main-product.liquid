@@ -1,0 +1,90 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign featured_media = current_variant.featured_media | default: product.featured_media
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value
+-%}
+<section class="product-page page-width section-spacing" data-product-section>
+  <nav class="breadcrumbs" aria-label="パンくずリスト"><a href="{{ routes.root_url }}">ホーム</a><span aria-hidden="true">/</span>{% if collection %}<a href="{{ collection.url }}">{{ collection.title | escape }}</a><span aria-hidden="true">/</span>{% elsif product.collections.first %}<a href="{{ product.collections.first.url }}">{{ product.collections.first.title | escape }}</a><span aria-hidden="true">/</span>{% endif %}<span aria-current="page">{{ product.title | escape }}</span></nav>
+  <div class="product-detail-grid">
+    <div class="product-gallery" data-product-gallery>
+      <div class="product-main-image">
+        {% if featured_media %}
+          {% assign main_alt = featured_media.alt | default: product.title %}
+          {{ featured_media | image_url: width: 1400 | image_tag: class: 'product-feature-image', loading: 'eager', fetchpriority: 'high', alt: main_alt, widths: '600,900,1200,1400', sizes: '(min-width: 780px) 55vw, 100vw' }}
+        {% else %}
+          <div class="product-image-placeholder">Luniva</div>
+        {% endif %}
+      </div>
+      {% if product.media.size > 1 %}
+        <div class="product-thumbnails">
+          {% for media in product.media %}
+            {% if media.media_type == 'image' %}
+              {% assign thumb_alt = media.alt | default: product.title %}
+              <button type="button" class="product-thumbnail{% if media.id == featured_media.id %} is-active{% endif %}" data-gallery-image="{{ media | image_url: width: 1400 }}" data-media-id="{{ media.id }}" data-alt="{{ thumb_alt | escape }}" aria-label="画像 {{ forloop.index }} を表示"{% if media.id == featured_media.id %} aria-current="true"{% endif %}>{{ media | image_url: width: 180 | image_tag: loading: 'lazy', alt: '' }}</button>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    <div class="product-info">
+      {% if product.type != blank %}<p class="product-category">{{ product.type | escape }}</p>{% endif %}
+      <h1>{{ product.title | escape }}</h1>
+      {% if rating != blank %}
+        <p class="product-review-summary"><span class="review-stars" aria-hidden="true">★</span> {{ rating.rating | round: 1 }} / {{ rating.scale_max | round }}{% if rating_count %}（{{ rating_count }}件のレビュー）{% endif %}</p>
+      {% endif %}
+      <div class="product-price-row product-detail-price" aria-live="polite">
+        <span class="price" data-product-price>{{ current_variant.price | money }}</span>
+        <s class="compare-price" data-compare-price {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}>{{ current_variant.compare_at_price | money }}</s>
+        <span class="tax-note">税込</span>
+      </div>
+      {% if product.description != blank %}<p class="product-description">{{ product.description | strip_html | strip | truncate: 160 }}</p>{% endif %}
+
+      {% form 'product', product, id: 'ProductForm', class: 'product-form', data-product-form: '' %}
+        {% if product.has_only_default_variant %}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {% else %}
+          <label class="field-label" for="VariantSelect-{{ section.id }}">{{ product.options | join: ' / ' | escape }}</label>
+          <select id="VariantSelect-{{ section.id }}" name="id" class="form-control" data-variant-select>
+            {% for variant in product.variants %}
+              <option value="{{ variant.id }}"
+                data-price-text="{{ variant.price | money | escape }}"
+                data-price="{{ variant.price }}"
+                data-compare="{{ variant.compare_at_price | default: 0 }}"
+                data-compare-text="{{ variant.compare_at_price | money | escape }}"
+                data-available="{{ variant.available }}"
+                {% if variant.featured_media %}data-media-id="{{ variant.featured_media.id }}"{% endif %}
+                {% if variant.id == current_variant.id %}selected{% endif %}>{{ variant.title | escape }}{% unless variant.available %} – 売り切れ{% endunless %}</option>
+            {% endfor %}
+          </select>
+        {% endif %}
+        {% if section.settings.show_quantity %}
+          <label class="field-label" for="Quantity-{{ section.id }}">数量</label>
+          <div class="quantity-control"><button type="button" data-quantity-step="-1" aria-label="数量を減らす">−</button><input id="Quantity-{{ section.id }}" name="quantity" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-quantity-step="1" aria-label="数量を増やす">+</button></div>
+        {% endif %}
+        <button class="button button-primary button-large button-full" type="submit" name="add" data-add-button {% unless current_variant.available %}disabled{% endunless %}>{% if current_variant.available %}カートに追加{% else %}売り切れ{% endif %}</button>
+        {% if section.settings.show_dynamic_checkout %}{{ form | payment_button }}{% endif %}
+      {% endform %}
+
+      <div class="product-assurances">
+        {% for i in (1..3) %}
+          {% assign key = 'assurance_' | append: i %}
+          {% if section.settings[key] != blank %}<p>✓ {{ section.settings[key] | escape }}</p>{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% if product.description != blank %}<div class="product-details-content"><h2>商品について</h2><div class="rte">{{ product.description }}</div></div>{% endif %}
+</section>
+{{ product | structured_data }}
+
+
+{% schema %}
+{ "name": "Product information", "settings": [
+  { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true },
+  { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show express checkout buttons", "default": true },
+  { "type": "text", "id": "assurance_1", "label": "Assurance 1", "default": "日本全国送料無料" },
+  { "type": "text", "id": "assurance_2", "label": "Assurance 2", "default": "60日間返金保証" },
+  { "type": "text", "id": "assurance_3", "label": "Assurance 3", "default": "Shopifyによる安全なお支払い" }
+] }
+{% endschema %}

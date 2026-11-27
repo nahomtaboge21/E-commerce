@@ -1,0 +1,57 @@
+{%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+<section class="collection-page page-width section-spacing">
+  <header class="collection-header"><div><p class="eyebrow">Luniva公式オンラインストア</p><h1>{{ collection.title | escape }}</h1>{% if collection.description != blank %}<div class="collection-description rte">{{ collection.description }}</div>{% endif %}{% if section.settings.subtitle != blank %}<p class="collection-count">{{ section.settings.subtitle | escape }}</p>{% endif %}</div></header>
+  <div class="collection-toolbar">
+    <span>{{ collection.products_count }} 商品</span>
+    <form method="get" action="{{ collection.url }}" class="sort-form">
+      {%- for filter in collection.filters -%}
+        {%- if filter.type == 'price_range' -%}
+          {%- if filter.min_value.value != nil %}<input type="hidden" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | money_without_currency | remove: ',' }}">{% endif -%}
+          {%- if filter.max_value.value != nil %}<input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | money_without_currency | remove: ',' }}">{% endif -%}
+        {%- else -%}
+          {%- for value in filter.active_values %}<input type="hidden" name="{{ value.param_name }}" value="{{ value.value | escape }}">{% endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+      <label for="CollectionSort">並び替え</label>
+      <select id="CollectionSort" name="sort_by" data-auto-submit>{% for option in collection.sort_options %}<option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name | escape }}</option>{% endfor %}</select>
+      <noscript><button class="button button-outline" type="submit">適用</button></noscript>
+    </form>
+  </div>
+  <div class="collection-layout">
+    {% if collection.filters.size > 0 %}
+      <aside class="collection-filters" aria-label="絞り込み"><form method="get" action="{{ collection.url }}">
+        <input type="hidden" name="sort_by" value="{{ sort_by }}">
+        {% for filter in collection.filters %}
+          <details class="filter-group" open><summary>{{ filter.label | escape }}</summary>
+            {% case filter.type %}
+              {% when 'list', 'boolean' %}
+                <div class="filter-values">{% for value in filter.values %}<label><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}><span>{{ value.label | escape }} ({{ value.count }})</span></label>{% endfor %}</div>
+              {% when 'price_range' %}
+                {%- assign range_max = filter.range_max | money_without_currency | remove: ',' -%}
+                <div class="price-filter">
+                  <label>{{ cart.currency.symbol }}<input name="{{ filter.min_value.param_name }}" type="number" min="0" max="{{ range_max }}" value="{% if filter.min_value.value != nil %}{{ filter.min_value.value | money_without_currency | remove: ',' }}{% endif %}" placeholder="0" aria-label="最低価格"></label>
+                  <span aria-hidden="true">〜</span>
+                  <label>{{ cart.currency.symbol }}<input name="{{ filter.max_value.param_name }}" type="number" min="0" max="{{ range_max }}" value="{% if filter.max_value.value != nil %}{{ filter.max_value.value | money_without_currency | remove: ',' }}{% endif %}" placeholder="{{ range_max }}" aria-label="最高価格"></label>
+                </div>
+            {% endcase %}
+          </details>
+        {% endfor %}
+        <button class="button button-primary button-full" type="submit">絞り込み</button><a class="clear-filters" href="{{ collection.url }}?sort_by={{ sort_by }}">条件をクリア</a>
+      </form></aside>
+    {% endif %}
+    <div class="collection-results">
+      {% paginate collection.products by section.settings.products_per_page %}
+        {% if collection.products.size > 0 %}
+          <div class="product-grid">{% for product in collection.products %}{% render 'product-card', card_product: product %}{% endfor %}</div>
+        {% else %}
+          <div class="empty-state"><h2>商品が見つかりません</h2><p>絞り込み条件を変更して、もう一度お試しください。</p><a class="button button-outline" href="{{ collection.url }}">すべての商品を見る</a></div>
+        {% endif %}
+        {% if paginate.pages > 1 %}<nav class="pagination" aria-label="ページ移動">{% if paginate.previous %}<a href="{{ paginate.previous.url }}">← 前へ</a>{% endif %}<span>{{ paginate.current_page }} / {{ paginate.pages }}</span>{% if paginate.next %}<a href="{{ paginate.next.url }}">次へ →</a>{% endif %}</nav>{% endif %}
+      {% endpaginate %}
+    </div>
+  </div>
+</section>
+{% schema %}{ "name": "Collection products", "settings": [
+  { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "日本全国送料無料・60日間返金保証" },
+  { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 32, "step": 4, "default": 12 }
+] }{% endschema %}

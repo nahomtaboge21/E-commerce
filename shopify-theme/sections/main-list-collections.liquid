@@ -1,0 +1,14 @@
+<section class="page-width section-spacing">
+  <header class="page-heading"><p class="eyebrow">Luniva selection</p><h1>商品カテゴリー</h1></header>
+  <div class="product-grid collection-list-grid">
+    {% for collection in collections %}
+      {% unless collection.handle == 'frontpage' or collection.products_count == 0 %}
+        <a class="collection-tile" href="{{ collection.url }}">
+          {% if collection.featured_image %}{{ collection.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: '', sizes: '(min-width: 780px) 33vw, 50vw' }}{% else %}<span class="product-image-placeholder">Luniva</span>{% endif %}
+          <span>{{ collection.title | escape }}</span>
+        </a>
+      {% endunless %}
+    {% endfor %}
+  </div>
+</section>
+{% schema %}{ "name": "Collections list" }{% endschema %}

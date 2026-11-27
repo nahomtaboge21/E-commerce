@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'ja' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.primary_color }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {% if settings.favicon != blank %}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {% else %}
+      <link rel="icon" type="image/png" href="{{ 'luniva-logo.png' | asset_url }}">
+    {% endif %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <title>
+      {{- page_title -}}
+      {%- if current_tags %} – {{ current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} – ページ {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} – {{ shop.name }}{% endunless -%}
+    </title>
+    {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+
+    {%- liquid
+      assign og_type = 'website'
+      if request.page_type == 'product'
+        assign og_type = 'product'
+      elsif request.page_type == 'article'
+        assign og_type = 'article'
+      endif
+      assign og_image = page_image
+      if og_image == blank
+        assign og_image = settings.share_image
+      endif
+    -%}
+    <meta property="og:site_name" content="{{ shop.name | escape }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:title" content="{{ page_title | escape }}">
+    <meta property="og:type" content="{{ og_type }}">
+    <meta property="og:locale" content="ja_JP">
+    {% if page_description %}<meta property="og:description" content="{{ page_description | escape }}">{% endif %}
+    {% if og_image != blank %}
+      <meta property="og:image" content="https:{{ og_image | image_url: width: 1200 }}">
+      <meta property="og:image:secure_url" content="https:{{ og_image | image_url: width: 1200 }}">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="{{ 1200 | divided_by: og_image.aspect_ratio | round }}">
+    {% endif %}
+    {% if request.page_type == 'product' %}
+      <meta property="og:price:amount" content="{{ product.price | money_without_currency | strip_html }}">
+      <meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
+    {% endif %}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page_title | escape }}">
+    {% if page_description %}<meta name="twitter:description" content="{{ page_description | escape }}">{% endif %}
+
+    {{ content_for_header }}
+
+    <style>
+      :root {
+        --green: {{ settings.primary_color }};
+        --luniva-bg: {{ settings.page_background }};
+      }
+    </style>
+    {{ 'luniva.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'luniva.js' | asset_url }}" defer></script>
+
+    {% if request.page_type == 'index' %}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": {{ shop.name | json }},
+          "url": {{ request.origin | append: routes.root_url | json }},
+          "logo": {{ 'luniva-logo.png' | asset_url | prepend: 'https:' | json }},
+          "email": {{ settings.support_email | json }}
+        }
+      </script>
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": {{ shop.name | json }},
+          "url": {{ request.origin | append: routes.root_url | json }},
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {{ request.origin | append: routes.search_url | append: '?type=product&q={search_term_string}' | json }},
+            "query-input": "required name=search_term_string"
+          }
+        }
+      </script>
+    {% endif %}
+  </head>
+  <body class="template-{{ request.page_type | handle }}">
+    <a class="skip-link" href="#MainContent">本文へスキップ</a>
+    {% sections 'header-group' %}
+    <main id="MainContent" role="main" tabindex="-1">{{ content_for_layout }}</main>
+    {% sections 'footer-group' %}
+  </body>
+</html>

@@ -1,0 +1,10 @@
+<section class="page-width customer-page section-spacing"><header class="page-heading"><p class="eyebrow">Luniva account</p><h1>アカウントを作成</h1></header>
+  <div class="customer-card">{% form 'create_customer', class: 'customer-form' %}
+    {{ form.errors | default_errors }}
+    <label for="RegisterFirstName">名</label><input id="RegisterFirstName" class="form-control" type="text" name="customer[first_name]" autocomplete="given-name">
+    <label for="RegisterLastName">姓</label><input id="RegisterLastName" class="form-control" type="text" name="customer[last_name]" autocomplete="family-name">
+    <label for="RegisterEmail">メールアドレス</label><input id="RegisterEmail" class="form-control" type="email" name="customer[email]" autocomplete="email" autocorrect="off" autocapitalize="off" required>
+    <label for="RegisterPassword">パスワード</label><input id="RegisterPassword" class="form-control" type="password" name="customer[password]" autocomplete="new-password" required>
+    <button class="button button-primary button-full" type="submit">登録する</button>
+  {% endform %}</div>
+</section>

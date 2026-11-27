@@ -1,0 +1,31 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Luniva",
+    "theme_version": "1.0.0",
+    "theme_author": "Luniva",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "primary_color", "label": "Primary dark green", "default": "#143525" },
+      { "type": "color", "id": "page_background", "label": "Page background", "default": "#fbfaf7" }
+    ]
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Square image, at least 64 × 64px. Falls back to the Luniva logo." },
+      { "type": "image_picker", "id": "share_image", "label": "Default social sharing image", "info": "Used when a page has no image of its own. 1200 × 628px recommended." }
+    ]
+  },
+  {
+    "name": "Customer support",
+    "settings": [
+      { "type": "text", "id": "support_email", "label": "Support email", "default": "info@luniva.com" },
+      { "type": "text", "id": "support_hours", "label": "Support hours", "default": "月曜日〜土曜日 9:00〜19:00" }
+    ]
+  }
+]

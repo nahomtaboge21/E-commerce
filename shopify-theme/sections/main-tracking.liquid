@@ -1,0 +1,9 @@
+<section class="page-width content-page section-spacing tracking-page">
+  <header class="page-heading"><p class="eyebrow">Order support</p><h1>ご注文の追跡</h1><p>発送が完了すると、追跡番号付きの発送通知メールをお送りします。メール内の「注文を表示する」リンクから、ログインせずに配送状況をご確認いただけます。</p></header>
+  <div class="tracking-actions">
+    <a class="button button-primary" href="{{ routes.account_url }}">アカウントで注文を確認する</a>
+    <a class="text-link" href="/pages/contact">注文番号で問い合わせる</a>
+  </div>
+  <p class="tracking-help">追跡番号や配送についてご不明な点がございましたら、ご注文番号を添えて<a href="mailto:{{ settings.support_email | escape }}">{{ settings.support_email | escape }}</a>までご連絡ください。</p>
+</section>
+{% schema %}{ "name": "Order tracking" }{% endschema %}

@@ -1,0 +1,29 @@
+<section class="reviews-section">
+  <div class="reviews-heading"><p class="eyebrow">Luniva stories</p><h2>{{ section.settings.heading | escape }}</h2><p>{{ section.settings.subheading | escape }}</p></div>
+  <div class="reviews-track page-width">
+    {% for block in section.blocks %}
+      <article class="review-card" {{ block.shopify_attributes }}>
+        <div class="review-stars" aria-label="5つ星評価">★★★★★</div><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p><strong>{{ block.settings.author | escape }}</strong>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{ "name": "Customer reviews", "settings": [
+  { "type": "text", "id": "heading", "label": "Heading", "default": "お客様の声" },
+  { "type": "text", "id": "subheading", "label": "Subheading", "default": "日本全国のお客様から、嬉しいお声をいただいています" }
+], "blocks": [
+  { "type": "review", "name": "Review", "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "期待以上でした" },
+    { "type": "textarea", "id": "text", "label": "Review", "default": "最近このショップを知って、すっかりリピーターになりました。試したものはどれも期待以上。大満足です。" },
+    { "type": "text", "id": "author", "label": "Customer", "default": "美咲さん（34歳・東京都）" }
+  ] }
+], "presets": [{ "name": "Customer reviews", "blocks": [
+  { "type": "review", "settings": { "title": "期待以上でした", "text": "最近このショップを知って、すっかりリピーターになりました。試したものはどれも期待以上。大満足です。", "author": "美咲さん（34歳・東京都）" } },
+  { "type": "review", "settings": { "title": "届くのが早かった", "text": "注文してすぐに届き、梱包も丁寧でした。送料無料なのも嬉しいポイント。何も言うことがありません。", "author": "由香さん（42歳・大阪府）" } },
+  { "type": "review", "settings": { "title": "やっと本当に効くものに出会えた", "text": "いろいろ試してもダメだったのに、ここで探していたものにやっと出会えました。", "author": "恵さん（38歳・神奈川県）" } },
+  { "type": "review", "settings": { "title": "日本の湿気でも大丈夫", "text": "福岡の蒸し暑い夏でも品質はしっかり。本当におすすめです。", "author": "沙織さん（46歳・福岡県）" } },
+  { "type": "review", "settings": { "title": "対応がとても丁寧", "text": "質問したらすぐに返信があり、カスタマーサポートが本当に丁寧でした。商品も良くて、また買います。", "author": "麻衣さん（29歳・愛知県）" } },
+  { "type": "review", "settings": { "title": "安心して買えました", "text": "60日間の返金保証があったので思い切って購入。全く後悔していません。", "author": "千秋さん（51歳・北海道）" } }
+]}] }
+{% endschema %}

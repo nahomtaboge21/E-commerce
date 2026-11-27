@@ -1,0 +1,30 @@
+{%- capture recover_form -%}
+  {% form 'recover_customer_password', class: 'customer-form' %}
+    {% if form.posted_successfully? %}{% assign recover_posted = true %}{% endif %}
+    {% if form.errors %}{% assign recover_open = true %}{{ form.errors | default_errors }}{% endif %}
+    <label for="RecoverEmail">登録メールアドレス</label><input id="RecoverEmail" class="form-control" type="email" name="email" autocomplete="email" autocorrect="off" autocapitalize="off" required>
+    <button class="button button-outline" type="submit">再設定メールを送る</button>
+  {% endform %}
+{%- endcapture -%}
+<section class="page-width customer-page section-spacing">
+  <header class="page-heading"><p class="eyebrow">Luniva account</p><h1>ログイン</h1></header>
+  <div class="customer-card">
+    {% if recover_posted %}<p class="form-success" role="status">パスワード再設定用のメールを送信しました。メールをご確認ください。</p>{% endif %}
+    {% form 'customer_login', class: 'customer-form' %}
+      {{ form.errors | default_errors }}
+      <label for="CustomerEmail">メールアドレス</label><input id="CustomerEmail" class="form-control" type="email" name="customer[email]" autocomplete="email" autocorrect="off" autocapitalize="off" required>
+      <label for="CustomerPassword">パスワード</label><input id="CustomerPassword" class="form-control" type="password" name="customer[password]" autocomplete="current-password" required>
+      <button class="button button-primary button-full" type="submit">ログイン</button>
+    {% endform %}
+    <p class="customer-alt">アカウントをお持ちでない方は <a href="{{ routes.account_register_url }}">新規登録</a></p>
+    <details id="recover" class="recover-password"{% if recover_open %} open{% endif %} data-open-on-hash="#recover">
+      <summary>パスワードをお忘れですか？</summary>
+      {{ recover_form }}
+    </details>
+    {% if shop.checkout.guest_login %}
+      <div class="guest-checkout">
+        {% form 'guest_login' %}<button class="button button-outline button-full" type="submit">ゲストとして購入を続ける</button>{% endform %}
+      </div>
+    {% endif %}
+  </div>
+</section>

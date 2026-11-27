@@ -1,0 +1,34 @@
+<footer class="site-footer">
+  <div class="page-width footer-grid">
+    <section class="footer-column">
+      <h2>ご質問はありますか？</h2>
+      <p>専門スタッフが{{ settings.support_hours | escape }}まで、商品に関するご相談やその他のお問い合わせにお答えします。</p>
+      <a class="footer-email" href="mailto:{{ settings.support_email | escape }}">{{ settings.support_email | escape }}</a>
+    </section>
+    <nav class="footer-column footer-links" aria-label="インフォメーション">
+      <h2>インフォメーション</h2>
+      <a href="/pages/faq">よくある質問</a><a href="/pages/contact">お問い合わせ</a><a href="/pages/track-order">ご注文の追跡</a>
+      {% if shop.shipping_policy != blank %}<a href="{{ shop.shipping_policy.url }}">配送ポリシー</a>{% endif %}
+      {% if shop.refund_policy != blank %}<a href="{{ shop.refund_policy.url }}">返品・返金ポリシー</a>{% endif %}
+      {% if shop.terms_of_service != blank %}<a href="{{ shop.terms_of_service.url }}">利用規約</a>{% endif %}
+      {% if shop.privacy_policy != blank %}<a href="{{ shop.privacy_policy.url }}">プライバシーポリシー</a>{% endif %}
+    </nav>
+    <section class="footer-column">
+      <h2>コミュニティに参加する</h2>
+      <p>新商品のお知らせ、おすすめの使い方、限定クーポンをメールでお届けします。</p>
+      {% form 'customer', class: 'newsletter-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label class="sr-only" for="NewsletterEmail">メールアドレス</label>
+        <input id="NewsletterEmail" type="email" name="contact[email]" value="{{ form.email }}" placeholder="メールアドレス" autocorrect="off" autocapitalize="off" required>
+        <button type="submit">登録する</button>
+        {% if form.posted_successfully? %}<p class="form-success">ご登録ありがとうございます。</p>{% endif %}
+        {% if form.errors %}<div class="form-error">{{ form.errors | default_errors }}</div>{% endif %}
+      {% endform %}
+    </section>
+  </div>
+  <div class="page-width footer-bottom">
+    <small>© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</small>
+    {% if shop.enabled_payment_types.size > 0 %}<div class="payment-icons" aria-label="決済方法">{% for type in shop.enabled_payment_types %}{{ type | payment_type_svg_tag }}{% endfor %}</div>{% endif %}
+  </div>
+</footer>
+{% schema %}{ "name": "Footer", "settings": [] }{% endschema %}

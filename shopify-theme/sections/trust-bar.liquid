@@ -1,0 +1,30 @@
+<section class="trust-section" aria-label="Lunivaのお約束">
+  <div class="page-width trust-grid">
+    {% for block in section.blocks %}
+      <div class="trust-item" {{ block.shopify_attributes }}>
+        <span class="trust-icon" aria-hidden="true">
+          {% case block.settings.icon %}
+            {% when 'shipping' %}<svg viewBox="0 0 24 24"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+            {% when 'shield' %}<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            {% when 'lock' %}<svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg>
+            {% else %}<svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>
+          {% endcase %}
+        </span>
+        <span>{{ block.settings.text }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{ "name": "Trust promises", "max_blocks": 4, "blocks": [
+  { "type": "promise", "name": "Promise", "settings": [
+    { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "shipping", "label": "Shipping" }, { "value": "shield", "label": "Guarantee" }, { "value": "lock", "label": "Secure payment" }, { "value": "star", "label": "Customers" }], "default": "shipping" },
+    { "type": "text", "id": "text", "label": "Text", "default": "日本全国\n送料無料" }
+  ] }
+], "presets": [{ "name": "Trust promises", "blocks": [
+  { "type": "promise", "settings": { "icon": "shipping", "text": "日本全国\n送料無料" } },
+  { "type": "promise", "settings": { "icon": "shield", "text": "60日間\n返金保証" } },
+  { "type": "promise", "settings": { "icon": "lock", "text": "100%安全な\nお支払い" } },
+  { "type": "promise", "settings": { "icon": "star", "text": "100,000人以上の\nお客様" } }
+]}] }
+{% endschema %}

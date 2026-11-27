@@ -1,0 +1,49 @@
+<section class="page-width cart-page section-spacing">
+  <header class="page-heading"><p class="eyebrow">Luniva</p><h1>ショッピングカート</h1></header>
+  {% if cart.item_count == 0 %}
+    <div class="empty-state"><p>現在カートは空です。</p><a class="button button-primary" href="{{ routes.all_products_collection_url }}">商品を見る</a></div>
+  {% else %}
+    {% form 'cart', cart, class: 'cart-form', data-cart-form: '' %}
+      <div class="cart-lines">
+        {% for item in cart.items %}
+          <article class="cart-line">
+            <a class="cart-line-image" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+              {% if item.image %}{{ item.image | image_url: width: 320 | image_tag: loading: 'lazy', alt: '' }}{% else %}<span class="product-image-placeholder">L</span>{% endif %}
+            </a>
+            <div class="cart-line-info">
+              <h2><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h2>
+              {% unless item.product.has_only_default_variant %}<p>{{ item.variant.title | escape }}</p>{% endunless %}
+              {% for property in item.properties %}
+                {% assign first_char = property.first | slice: 0 %}
+                {% if property.last != blank and first_char != "_" %}<p>{{ property.first | escape }}：{{ property.last | escape }}</p>{% endif %}
+              {% endfor %}
+              <p class="price">{% if item.original_price > item.final_price %}<s class="compare-price">{{ item.original_price | money }}</s> {% endif %}{{ item.final_price | money }}</p>
+              {% for discount in item.line_level_discount_allocations %}<p class="cart-discount">{{ discount.discount_application.title | escape }}（-{{ discount.amount | money }}）</p>{% endfor %}
+              <a class="remove-link" href="{{ item.url_to_remove }}" aria-label="{{ item.product.title | escape }} をカートから削除">削除</a>
+            </div>
+            <label class="sr-only" for="CartQuantity-{{ forloop.index }}">{{ item.product.title | escape }} 数量</label>
+            <input id="CartQuantity-{{ forloop.index }}" class="cart-quantity" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" data-cart-quantity>
+            <strong class="cart-line-total">{{ item.final_line_price | money }}</strong>
+          </article>
+        {% endfor %}
+      </div>
+      <div class="cart-summary">
+        {% if cart.cart_level_discount_applications.size > 0 %}
+          <div class="cart-subtotal cart-subtotal-muted"><span>商品合計</span><span>{{ cart.items_subtotal_price | money }}</span></div>
+          {% for discount in cart.cart_level_discount_applications %}
+            <div class="cart-subtotal cart-subtotal-muted"><span>{{ discount.title | escape }}</span><span>-{{ discount.total_allocated_amount | money }}</span></div>
+          {% endfor %}
+        {% endif %}
+        <div class="cart-subtotal"><span>小計</span><strong>{{ cart.total_price | money }}</strong></div>
+        <p>{% if cart.taxes_included %}税込価格です。{% endif %}配送料と割引コードはチェックアウト時に計算されます。</p>
+        <label for="CartNote">注文メモ（任意）</label>
+        <textarea id="CartNote" name="note" rows="3">{{ cart.note }}</textarea>
+        <button class="button button-outline" type="submit" name="update">カートを更新</button>
+        <button class="button button-primary button-large" type="submit" name="checkout">ご購入手続きへ進む</button>
+        {% if additional_checkout_buttons %}<div class="additional-checkout-buttons">{{ content_for_additional_checkout_buttons }}</div>{% endif %}
+        <a class="continue-link" href="{{ routes.all_products_collection_url }}">買い物を続ける</a>
+      </div>
+    {% endform %}
+  {% endif %}
+</section>
+{% schema %}{ "name": "Cart" }{% endschema %}

@@ -1,0 +1,22 @@
+{%- comment -%}
+  Address fields in Japanese order. Must be rendered inside a `customer_address` form.
+  Accepts: address_form (form object), suffix (string, unique per form)
+{%- endcomment -%}
+<div class="address-fields" data-address-form>
+  <div class="field-row">
+    <div><label for="AddressLastName{{ suffix }}">姓</label><input class="form-control" id="AddressLastName{{ suffix }}" name="address[last_name]" value="{{ address_form.last_name }}" autocomplete="family-name" required></div>
+    <div><label for="AddressFirstName{{ suffix }}">名</label><input class="form-control" id="AddressFirstName{{ suffix }}" name="address[first_name]" value="{{ address_form.first_name }}" autocomplete="given-name" required></div>
+  </div>
+  <label for="AddressCompany{{ suffix }}">会社名（任意）</label><input class="form-control" id="AddressCompany{{ suffix }}" name="address[company]" value="{{ address_form.company }}" autocomplete="organization">
+  <label for="AddressCountry{{ suffix }}">国 / 地域</label>
+  <select class="form-control" id="AddressCountry{{ suffix }}" name="address[country]" autocomplete="country" data-country-select data-default="{{ address_form.country | default: 'Japan' | escape }}">{{ all_country_option_tags }}</select>
+  <div class="field-row">
+    <div><label for="AddressZip{{ suffix }}">郵便番号</label><input class="form-control" id="AddressZip{{ suffix }}" name="address[zip]" value="{{ address_form.zip }}" autocomplete="postal-code" inputmode="numeric" placeholder="100-0001"></div>
+    <div data-province-wrapper><label for="AddressProvince{{ suffix }}">都道府県</label><select class="form-control" id="AddressProvince{{ suffix }}" name="address[province]" autocomplete="address-level1" data-province-select data-default="{{ address_form.province | escape }}"></select></div>
+  </div>
+  <label for="AddressCity{{ suffix }}">市区町村</label><input class="form-control" id="AddressCity{{ suffix }}" name="address[city]" value="{{ address_form.city }}" autocomplete="address-level2" required>
+  <label for="AddressAddress1{{ suffix }}">番地</label><input class="form-control" id="AddressAddress1{{ suffix }}" name="address[address1]" value="{{ address_form.address1 }}" autocomplete="address-line1" required>
+  <label for="AddressAddress2{{ suffix }}">建物名・部屋番号（任意）</label><input class="form-control" id="AddressAddress2{{ suffix }}" name="address[address2]" value="{{ address_form.address2 }}" autocomplete="address-line2">
+  <label for="AddressPhone{{ suffix }}">電話番号</label><input class="form-control" id="AddressPhone{{ suffix }}" type="tel" name="address[phone]" value="{{ address_form.phone }}" autocomplete="tel">
+  <label class="checkbox-label"><input type="checkbox" name="address[default]" value="1"{% if address_form.set_as_default_checkbox contains 'checked' %} checked{% endif %}> デフォルトの住所にする</label>
+</div>
